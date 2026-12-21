@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexora Organisation — Digital Technology &amp; Consulting</title>
+    <style>
+        /* Design tokens for Nexora Organisation */
+        :root {
+            --bg: #070b14;
+            --bg-elevated: #0d1424;
+            --surface: #111b2e;
+            --surface-hover: #16223a;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-strong: #0ea5e9;
+            --accent-secondary: #818cf8;
+            --border: rgba(148, 163, 184, 0.16);
+            --border-strong: rgba(56, 189, 248, 0.42);
+            --shadow-lg: 0 24px 48px -18px rgba(2, 6, 23, 0.75);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent 70%),
+                radial-gradient(ellipse 60% 40% at 90% 15%, rgba(129, 140, 248, 0.1), transparent 70%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* Sticky Top Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(7, 11, 20, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 0;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            display: grid;
+            place-items: center;
+            color: #061224;
+            font-weight: 800;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+            flex-shrink: 0;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.18s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--text);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(17, 27, 46, 0.9);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .badge::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+            flex-shrink: 0;
+        }
+
+        main {
+            flex: 1;
+            padding: 2.5rem 0 4rem;
+        }
+
+        /* Offset anchor scroll positions for sticky navbar */
+        section[id],
+        .card[id] {
+            scroll-margin-top: 5.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: clamp(2.25rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.25rem);
+            border-radius: var(--radius-lg);
+            background:
+                linear-gradient(145deg, rgba(17, 27, 46, 0.92) 0%, rgba(11, 18, 32, 0.96) 100%);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(129, 140, 248, 0.16), transparent 60%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: -80px;
+            right: -60px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: clamp(1rem, 1.6vw, 1.12rem);
+            max-width: 620px;
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.78rem 1.4rem;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            color: #06182c;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            box-shadow: 0 10px 24px -8px rgba(56, 189, 248, 0.55);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -8px rgba(56, 189, 248, 0.7);
+            filter: brightness(1.06);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.78rem 1.3rem;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-strong);
+            background: var(--surface);
+        }
+
+        /* Sections */
+        section {
+            margin-top: 3.5rem;
+        }
+
+        .section-head {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-kicker {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+        }
+
+        h2 {
+            font-size: clamp(1.4rem, 2.5vw, 1.75rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            font-size: 0.96rem;
+            max-width: 600px;
+        }
+
+        /* Service Cards Grid: 1 col mobile, 2 cols tablet, 4 cols desktop */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.15rem;
+        }
+
+        @media (min-width: 640px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+        }
+
+        .grid .card:hover {
+            transform: translateY(-4px);
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+            box-shadow: 0 18px 34px -18px rgba(14, 165, 233, 0.45);
+        }
+
+        .tag {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            padding: 0.22rem 0.6rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+        }
+
+        .card h3 {
+            font-size: 1.08rem;
+            font-weight: 650;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.45rem;
+            color: var(--text);
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.93rem;
+            line-height: 1.55;
+        }
+
+        /* Two-Column Interactive Workspace */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (min-width: 768px) {
+            .two-col {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .panel-card {
+            padding: 1.75rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 14px 32px -20px rgba(2, 6, 23, 0.8);
+        }
+
+        .panel-header {
+            margin-bottom: 1.2rem;
+        }
+
+        .panel-header h2 {
+            margin-bottom: 0.3rem;
+        }
+
+        .panel-header p {
+            margin-top: 0;
+            font-size: 0.92rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .field-label {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            font: inherit;
+            padding: 0.72rem 0.9rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-elevated);
+            color: var(--text);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #64748b;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 92px;
+        }
+
+        button {
+            margin-top: 0.2rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            color: #06182c;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -8px rgba(56, 189, 248, 0.45);
+        }
+
+        button:hover:not(:disabled) {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
+
+        .status-msg {
+            margin-top: 0.85rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+            min-height: 1.35rem;
+        }
+
+        .reply-box {
+            margin-top: 0.95rem;
+            padding: 0.95rem 1rem;
+            border-radius: var(--radius-sm);
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            font-size: 0.94rem;
+            line-height: 1.55;
+            color: #e2e8f0;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            background: rgba(7, 11, 20, 0.7);
+            padding: 1.75rem 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.18s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        @media (max-width: 639px) {
+            .navbar-inner {
+                gap: 0.75rem;
+            }
+
+            .nav-right {
+                width: 100%;
+                justify-content: space-between;
+                gap: 0.75rem;
+            }
+
+            .nav-links {
+                gap: 0.9rem;
+            }
+
+            .badge {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.65rem;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="#top" class="brand">
+                <span class="brand-mark" aria-hidden="true">N</span>
+                <span>Nexora Organisation</span>
+            </a>
+
+            <div class="nav-right">
+                <nav class="nav-links" aria-label="Primary">
+                    <a href="#programs">Services</a>
+                    <a href="#assistant">Assistant</a>
+                    <a href="#join">Collaborate</a>
+                </nav>
+                <span id="status-pill" class="badge">Connecting to server...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" style="margin-top: 0;">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Digital Technology &amp; Consulting</span>
+                <h1>Building resilient digital platforms and trusted technology strategy.</h1>
+                <p>Nexora Organisation partners with growing teams across Web Development, UI/UX &amp; Creative Design,
+                    Cybersecurity Solutions, and Digital Consulting to turn complex goals into dependable products.</p>
+                <div class="hero-actions">
+                    <a href="#join" class="btn-primary">Start a Collaboration</a>
+                    <a href="#programs" class="btn-secondary">Explore Services</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="programs">
+            <div class="section-head">
+                <span class="section-kicker">What We Deliver</span>
+                <h2>Core Capabilities</h2>
+                <p class="section-sub">Integrated engineering, design, security, and advisory services delivered live
+                    from our backend catalogue.</p>
+            </div>
+            <div id="services-grid" class="grid">
+                <div class="card">
+                    <p>Loading programs from /api/services...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="two-col">
+            <div id="assistant" class="card panel-card">
+                <div class="panel-header">
+                    <h2>Ask the Assistant</h2>
+                    <p>Have questions about our services or how we work? Ask Nexora's assistant directly.</p>
+                </div>
+                <form id="ask-form">
+                    <div class="field-group">
+                        <label class="field-label" for="ask-input">Your question</label>
+                        <input id="ask-input" type="text"
+                            placeholder="e.g., How can Nexora help secure our web platform?" required />
+                    </div>
+                    <button id="ask-btn" type="submit">Ask via API</button>
+                </form>
+                <div id="ask-reply" class="reply-box"></div>
+            </div>
+
+            <div id="join" class="card panel-card">
+                <div class="panel-header">
+                    <h2>Join or Collaborate</h2>
+                    <p>Tell us about your project, consulting needs, or partnership inquiry.</p>
+                </div>
+                <form id="inquiry-form">
+                    <div class="field-group">
+                        <label class="field-label" for="inq-name">Full name</label>
+                        <input id="inq-name" type="text" placeholder="Your name" required />
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="inq-email">Email address</label>
+                        <input id="inq-email" type="email" placeholder="you@company.com" required />
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="inq-interest">Area of interest</label>
+                        <select id="inq-interest">
+                            <option value="Web Development">Web Development</option>
+                            <option value="UI/UX & Creative Design">UI/UX &amp; Creative Design</option>
+                            <option value="Cybersecurity Solutions">Cybersecurity Solutions</option>
+                            <option value="Digital Consulting">Digital Consulting</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="inq-message">Project details</label>
+                        <textarea id="inq-message" rows="3"
+                            placeholder="Tell us about what you want to build or improve..." required></textarea>
+                    </div>
+                    <button id="inq-btn" type="submit">Send to Backend</button>
+                </form>
+                <p id="inq-status" class="status-msg"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <span>&copy; 2026 Nexora Organisation &mdash; Digital Technology &amp; Consulting.</span>
+            <div class="footer-links">
+                <a href="#programs">Services</a>
+                <a href="#assistant">Assistant</a>
+                <a href="#join">Collaborate</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        async function loadStatus() {
+            const pill = document.getElementById("status-pill");
+            try {
+                const res = await fetch("/api/health");
+                if (!res.ok) throw new Error("Health check failed");
+                const data = await res.json();
+                const aiText = data.ai_connected ? "AI: Live" : "AI: Demo Mode";
+                pill.textContent = `Server: Online • ${aiText} • Inquiries: ${data.inquiries_received}`;
+            } catch {
+                pill.textContent = "Server: Offline";
+            }
+        }
+
+        async function loadServices() {
+            const grid = document.getElementById("services-grid");
+            try {
+                const res = await fetch("/api/services");
+                if (!res.ok) throw new Error("Could not load services");
+                const data = await res.json();
+                grid.innerHTML = "";
+
+                // Building DOM nodes with textContent prevents accidental HTML/XSS injection
+                data.services.forEach((service) => {
+                    const card = document.createElement("div");
+                    card.className = "card";
+
+                    const tag = document.createElement("span");
+                    tag.className = "tag";
+                    tag.textContent = service.category;
+
+                    const title = document.createElement("h3");
+                    title.textContent = service.title;
+
+                    const desc = document.createElement("p");
+                    desc.textContent = service.description;
+
+                    card.append(tag, title, desc);
+                    grid.appendChild(card);
+                });
+            } catch (err) {
+                grid.textContent = "Failed to load programs from the backend.";
+            }
+        }
+
+        document.getElementById("ask-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const input = document.getElementById("ask-input");
+            const btn = document.getElementById("ask-btn");
+            const box = document.getElementById("ask-reply");
+
+            btn.disabled = true;
+            btn.textContent = "Thinking...";
+            box.style.display = "block";
+            box.textContent = "Sending request to /api/ask...";
+
+            try {
+                const res = await fetch("/api/ask", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ question: input.value }),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || "Request failed");
+                box.textContent = `[${data.source}] ${data.answer}`;
+            } catch (err) {
+                box.textContent = `Error: ${err.message}`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Ask via API";
+            }
+        });
+
+        document.getElementById("inquiry-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("inq-btn");
+            const status = document.getElementById("inq-status");
+
+            btn.disabled = true;
+            status.textContent = "Sending to /api/inquiries...";
+
+            const payload = {
+                name: document.getElementById("inq-name").value,
+                email: document.getElementById("inq-email").value,
+                interest: document.getElementById("inq-interest").value,
+                message: document.getElementById("inq-message").value,
+            };
+
+            try {
+                const res = await fetch("/api/inquiries", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || "Could not submit form");
+                status.textContent = `${data.message} (ID #${data.inquiry_id})`;
+                e.target.reset();
+                loadStatus();
+            } catch (err) {
+                status.textContent = `Error: ${err.message}`;
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        loadStatus();
+        loadServices();
+    </script>
+</body>
+
+</html>
