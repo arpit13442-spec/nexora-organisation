@@ -138,7 +138,7 @@ class AskRequest(BaseModel):
 
 # --- API Endpoints ---
 
-@app.get("api/health")
+@app.get("/api/health")
 def health_check():
     return {
         "status": "Online",
@@ -153,7 +153,7 @@ def health_check():
 def get_services():
     return {"services": SERVICES}
 
-@app.get("/api/inquiries")
+@app.post("/api/inquiries")
 def submit_inquiry(payload: InquiryRequest):
     if not DATABASE_URL:
         raise HTTPException(status_code=503, detail="Database is not configured.")
