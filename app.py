@@ -213,9 +213,13 @@ def ask_assistant(request: Request, payload: AskRequest):
         }
 
     try:
-        from google import genai  # Installed via: pip install google-genai
+        from google import genai
+        from google.genai import types
 
-        client = genai.Client(api_key=api_key)
+        client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(api_version="v1beta"),
+        )
         prompt = (
             "You are the friendly assistant for Nexora Organisation, a digital technology and consulting organisation. "
             "We offer four core services: "
